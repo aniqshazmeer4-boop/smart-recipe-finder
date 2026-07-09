@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Recipe Finder</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>🍳 Smart Recipe Finder</h1>
+    <p>Tell us what's in your fridge — we'll tell you what to cook.</p>
+  </header>
+
+  <main class="container">
+    <form id="search-form" class="search-form">
+      <input
+        type="text"
+        id="ingredients-input"
+        placeholder="e.g. eggs, tomato, cheese"
+        autocomplete="off"
+        required
+      />
+      <button type="submit">Find Recipes</button>
+    </form>
+
+    <p id="status-message" class="status-message" hidden></p>
+
+    <section id="recipe-grid" class="recipe-grid"></section>
+  </main>
+
+  <div id="recipe-modal" class="modal" hidden>
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
